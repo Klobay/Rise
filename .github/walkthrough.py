@@ -195,11 +195,22 @@ adb(f"am start -W -n {PKG}/.MainActivity"); time.sleep(3)
 tap("Settings", 2)
 tap("Check for updates", 6)
 shot("update-check")
-if find("Update"):
+if find("Version 1"):
     tap("Update", 8)
     shot("update-loaded")
     tap("Install", 4)
     shot("update-install")
+    resumed = adb("dumpsys activity activities | grep -i resumed")
+    print(resumed)
+    check("installer opens", "installer" in resumed.lower() or "Settings" in resumed)
+else:
+    failures.append("no update found")
+sh("adb", "uninstall", PKG)
+subprocess.run(["curl", "-sfL", "-o", "released.apk", "https://github.com/Klobay/Rise/releases/latest/download/Rise.apk"], check=True)
+print(sh("adb", "install", "-g", "released.apk"))
+adb(f"am start -W -n {PKG}/.MainActivity"); time.sleep(3)
+shot("released")
+check("released apk runs", bool(adb(f"pidof {PKG}").strip()))
 
 log = sh("adb", "logcat", "-d", "-s", "AndroidRuntime:E").stdout
 open("shots/log.txt", "w").write(log)
