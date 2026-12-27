@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="state">{&quot;twelve&quot;:false,&quot;vibrate&quot;:true,&quot;defaultSound&quot;:&quot;d9106ca7-a483-42be-8b9f-6177e110d8c3&quot;,&quot;sounds&quot;:[{&quot;id&quot;:&quot;d9106ca7-a483-42be-8b9f-6177e110d8c3&quot;,&quot;name&quot;:&quot;My song&quot;}],&quot;alarms&quot;:[{&quot;id&quot;:1,&quot;hour&quot;:7,&quot;minute&quot;:0,&quot;days&quot;:[1,2,3,4,7],&quot;name&quot;:&quot;Alarm&quot;,&quot;sound&quot;:&quot;harp&quot;,&quot;snooze&quot;:10,&quot;on&quot;:true,&quot;snoozedUntil&quot;:0},{&quot;id&quot;:2,&quot;hour&quot;:10,&quot;minute&quot;:0,&quot;days&quot;:[],&quot;name&quot;:&quot;Alarm&quot;,&quot;sound&quot;:&quot;first_light&quot;,&quot;snooze&quot;:10,&quot;on&quot;:true,&quot;snoozedUntil&quot;:0}]}</string>
+</map>
+
+    RTC_WAKEUP #20: Alarm{e42c6f0 type 0 origWhen 1798354800000 whenElapsed 14225084 com.merqace.rise}
+      tag=*walarm*:com.merqace.rise.RING
+      type=RTC_WAKEUP origWhen=2026-12-27 07:00:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+3h53m5s591ms app_standby=-1m23s997ms device_idle=-- battery_saver=-- tare=-1m23s997ms
+      whenElapsed=+3h53m5s591ms maxWhenElapsed=+3h53m5s591ms
+      Alarm clock:
+        triggerTime=2026-12-27 07:00:00.000
+        showIntent=PendingIntent{8ac0469: PendingIntentRecord{ccc0eee com.merqace.rise startActivity}}
+      operation=PendingIntent{9830f8f: PendingIntentRecord{325621c com.merqace.rise broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #21: Alarm{8777e25 type 0 origWhen 1798354800000 whenElapsed 14225084 android}
+      tag=*walarm*:ScheduleConditionProvider.EVALUATE
+      type=RTC_WAKEUP origWhen=2026-12-27 07:00:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+3h53m5s591ms app_standby=-1m23s990ms device_idle=-- battery_saver=-- tare=-1m23s990ms
+      whenElapsed=+3h53m5s591ms maxWhenElapsed=+3h53m5s591ms
+      operation=PendingIntent{8ee2bfa: PendingIntentRecord{c2b15ab android broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+--
+    RTC_WAKEUP #27: Alarm{6138a4c type 0 origWhen 1798365600000 whenElapsed 25025084 com.merqace.rise}
+      tag=*walarm*:com.merqace.rise.RING
+      type=RTC_WAKEUP origWhen=2026-12-27 10:00:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+6h53m5s591ms app_standby=-1m23s996ms device_idle=-- battery_saver=-- tare=-1m23s996ms
+      whenElapsed=+6h53m5s591ms maxWhenElapsed=+6h53m5s591ms
+      Alarm clock:
+        triggerTime=2026-12-27 10:00:00.000
+        showIntent=PendingIntent{d3d3a95: PendingIntentRecord{ccc0eee com.merqace.rise startActivity}}
+      operation=PendingIntent{f2987aa: PendingIntentRecord{380bf9b com.merqace.rise broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC #28: Alarm{514ff38 type 1 origWhen 1798369200000 whenElapsed 28625084 com.google.android.apps.wellbeing}
+      tag=*alarm*:com.google.android.apps.wellbeing.focusmode.growth.SCHEDULED_GROWTH_NOTIFICATION
+      type=RTC origWhen=2026-12-27 11:00:00.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+7h53m5s591ms app_standby=-3m9s679ms device_idle=-- battery_saver=-31s26ms tare=-3m9s679ms
+      whenElapsed=+7h53m5s591ms maxWhenElapsed=+8h53m5s591ms
+      operation=PendingIntent{d03eb11: PendingIntentRecord{c707476 com.google.android.apps.wellbeing broadcastIntent}}
+    ELAPSED_WAKEUP #29: Alarm{8a1ba77 type 2 origWhen 43238451 whenElapsed 43238451 com.google.android.networkstack}
+--
+  Next wake from idle: Alarm{e42c6f0 type 0 origWhen 1798354800000 whenElapsed 14225084 com.merqace.rise}
+    tag=*walarm*:com.merqace.rise.RING
+    type=RTC_WAKEUP origWhen=2026-12-27 07:00:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+    policyWhenElapsed: requester=+3h53m5s591ms app_standby=-1m23s997ms device_idle=-- battery_saver=-- tare=-1m23s997ms
+    whenElapsed=+3h53m5s591ms maxWhenElapsed=+3h53m5s591ms
+    Alarm clock:
+      triggerTime=2026-12-27 07:00:00.000
+      showIntent=PendingIntent{8ac0469: PendingIntentRecord{ccc0eee com.merqace.rise startActivity}}
+    operation=PendingIntent{9830f8f: PendingIntentRecord{325621c com.merqace.rise broadcastIntent}}
+    idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+  
+  Past-due non-wakeup alarms: (none)
+    Number of delayed alarms: 0, total delay time: 0
+    Max delay time: 0, max non-interactive time: 0
+  
+  Broadcast ref count: 0
+  PendingIntent send count: 19
+--
+          type=RTC_WAKEUP tag=*walarm*:com.merqace.rise.RING 
+          policyWhenElapsed: requester=+3h53m5s591ms app_standby=-1m32s530ms device_idle=-- battery_saver=-- tare=-1m32s530ms
+  
+  Top Alarms:
+    +3s653ms running, 1 wakeups, 1 alarms: u0a166:com.android.systemui
+      *walarm*:ReverseChargingControl

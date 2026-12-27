@@ -1,0 +1,92 @@
+Sun Dec 27 03:08:38 UTC 2026
+2671
+      whenElapsed=+3h36m47s103ms maxWhenElapsed=+4h36m47s103ms
+      operation=PendingIntent{b50af86: PendingIntentRecord{e79c047 com.google.android.gms/com.google.android.gms.location_base broadcastIntent}}
+    RTC_WAKEUP #19: Alarm{56b074 type 0 origWhen 1798354800000 whenElapsed 13916809 com.merqace.rise}
+      tag=*walarm*:com.merqace.rise.RING
+      type=RTC_WAKEUP origWhen=2026-12-27 07:00:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+3h51m21s331ms app_standby=-2s81ms device_idle=-- battery_saver=-- tare=-2s81ms
+      whenElapsed=+3h51m21s331ms maxWhenElapsed=+3h51m21s331ms
+      Alarm clock:
+        triggerTime=2026-12-27 07:00:00.000
+        showIntent=PendingIntent{c64a99d: PendingIntentRecord{ef83e12 com.merqace.rise startActivity}}
+      operation=PendingIntent{68819e3: PendingIntentRecord{8685fe0 com.merqace.rise broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #20: Alarm{8e74299 type 0 origWhen 1798354800000 whenElapsed 13916809 android}
+      tag=*walarm*:ScheduleConditionProvider.EVALUATE
+      type=RTC_WAKEUP origWhen=2026-12-27 07:00:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+3h51m21s331ms app_standby=-1s561ms device_idle=-- battery_saver=-- tare=-1s561ms
+      whenElapsed=+3h51m21s331ms maxWhenElapsed=+3h51m21s331ms
+--
+      whenElapsed=+5h59m39s342ms maxWhenElapsed=+6h59m39s342ms
+      listener=android.os.BinderProxy@e7c84bf
+    RTC_WAKEUP #23: Alarm{5606f55 type 0 origWhen 1798365600000 whenElapsed 24716809 com.merqace.rise}
+      tag=*walarm*:com.merqace.rise.RING
+      type=RTC_WAKEUP origWhen=2026-12-27 10:00:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x3
+      policyWhenElapsed: requester=+6h51m21s331ms app_standby=-2s81ms device_idle=-- battery_saver=-- tare=-2s81ms
+      whenElapsed=+6h51m21s331ms maxWhenElapsed=+6h51m21s331ms
+      Alarm clock:
+        triggerTime=2026-12-27 10:00:00.000
+        showIntent=PendingIntent{cb97d6a: PendingIntentRecord{ef83e12 com.merqace.rise startActivity}}
+      operation=PendingIntent{92ce25b: PendingIntentRecord{2764af8 com.merqace.rise broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=301, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED_WAKEUP #24: Alarm{630e78c type 2 origWhen 43228258 whenElapsed 43228258 com.google.android.networkstack}
+      tag=*walarm*:DhcpClient.wlan0.RENEW
+      type=ELAPSED_WAKEUP origWhen=+11h59m52s780ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+11h59m52s780ms app_standby=-7s212ms device_idle=-- battery_saver=-- tare=-7s212ms
+      whenElapsed=+11h59m52s780ms maxWhenElapsed=+11h59m52s780ms
+--
+  Temporary Quota Reserves:
+  
+  Next wake from idle: Alarm{56b074 type 0 origWhen 1798354800000 whenElapsed 13916809 com.merqace.rise}
+    tag=*walarm*:com.merqace.rise.RING
+Receiver Resolver Table:
+        b0df29e com.merqace.rise/.RescheduleReceiver filter 910a17f
+          Action: "android.intent.action.LOCKED_BOOT_COMPLETED"
+          Action: "android.intent.action.BOOT_COMPLETED"
+        483a54c com.merqace.rise/androidx.profileinstaller.ProfileInstallReceiver filter b97d69b
+      android.intent.action.LOCKED_BOOT_COMPLETED:
+        b0df29e com.merqace.rise/.RescheduleReceiver filter 910a17f
+          Action: "android.intent.action.LOCKED_BOOT_COMPLETED"
+          Action: "android.intent.action.BOOT_COMPLETED"
+        483a54c com.merqace.rise/androidx.profileinstaller.ProfileInstallReceiver filter d32b995
+12-27 03:08:16.568   516   542 V SystemServerTimingAsync: InitThreadPoolExec:Update app-ops uidState in case package com.merqace.rise changed took to complete: 1ms
+12-27 03:08:17.449   516   516 V StorageManagerService: Package com.merqace.rise does not have legacy storage
+12-27 03:08:24.244     0     0 I init    : processing action (sys.boot_completed=1) from (/system/etc/init/hw/init.rc:1224)
+12-27 03:08:24.326     0     0 I init    : Command 'exec - system system -- /bin/rm -rf /data/per_boot' action=sys.boot_completed=1 (/system/etc/init/hw/init.rc:1227) took 80ms and succeeded
+12-27 03:08:24.408     0     0 I init    : processing action (sys.boot_completed=1) from (/vendor/etc/init/hw/init.ranchu.rc:195)
+12-27 03:08:24.414     0     0 I init    : processing action (sys.boot_completed=1 && sys.bootstat.first_boot_completed=0) from (/system/etc/init/bootstat.rc:67)
+12-27 03:08:24.535     0     0 I init    : Command 'exec_background - system log -- /system/bin/bootstat --record_boot_complete --record_boot_reason --record_time_since_factory_reset -l' action=sys.boot_completed=1 && sys.bootstat.first_boot_completed=0 (/system/etc/init/bootstat.rc:72) took 110ms and succeeded
+12-27 03:08:24.603     0     0 I init    : processing action (sys.boot_completed=1) from (/system/etc/init/dmesgd.rc:4)
+12-27 03:08:24.609     0     0 I init    : processing action (sys.boot_completed=1) from (/system/etc/init/flags_health_check.rc:7)
+12-27 03:08:24.626     0     0 I init    : processing action (persist.dbg.keep_debugfs_mounted= && ro.product.debugfs_restrictions.enabled=true && sys.boot_completed=1) from (/system/etc/init/init-debug.rc:15)
+12-27 03:08:24.657     0     0 I init    : processing action (lmkd.reinit=0 && sys.boot_completed=1) from (/system/etc/init/lmkd.rc:14)
+12-27 03:08:24.661     0     0 I init    : processing action (sys.boot_completed=1) from (/system/etc/init/logd.rc:34)
+12-27 03:08:24.688     0     0 I init    : processing action (sys.boot_completed=1) from (/system/etc/init/perfetto.rc:130)
+12-27 03:08:24.804     0     0 I init    : processing action (sys.boot_completed=1 && sys.wifitracing.started=0) from (/system/etc/init/wifi.rc:28)
+12-27 03:08:24.914     0     0 I init    : Command 'mkdir /sys/kernel/tracing/instances/wifi 711' action=sys.boot_completed=1 && sys.wifitracing.started=0 (/system/etc/init/wifi.rc:36) took 77ms and succeeded
+12-27 03:08:24.979     0     0 I init    : Command 'write /sys/kernel/tracing/instances/wifi/buffer_size_kb 1' action=sys.boot_completed=1 && sys.wifitracing.started=0 (/system/etc/init/wifi.rc:39) took 57ms and succeeded
+12-27 03:08:24.847   516   545 I ActivityManager: Posting BOOT_COMPLETED user #0
+12-27 03:08:25.776     0     0 I init    : processing action (sys.boot_completed=1 && sys.wifitracing.started=1 && wifi.interface=*) from (/system/etc/init/wifi.rc:98)
+12-27 03:08:26.091     0     0 I init    : Command 'write /sys/kernel/tracing/instances/wifi/events/net/filter name==${wifi.interface}' action=sys.boot_completed=1 && sys.wifitracing.started=1 && wifi.interface=* (/system/etc/init/wifi.rc:101) took 311ms and succeeded
+12-27 03:08:34.448   516   516 D FastPairService: onReceive: ACTION_BOOT_COMPLETED.
+12-27 03:08:34.461   897   897 D ONSAutoboot: Received android.intent.action.LOCKED_BOOT_COMPLETED
+12-27 03:08:34.516   729   729 D DLObserver: onReceive(); android.intent.action.BOOT_COMPLETED
+12-27 03:08:34.893  2565  2565 I AlarmClock: AlarmInitReceiver android.intent.action.LOCKED_BOOT_COMPLETED
+12-27 03:08:36.035  2671  2671 I om.merqace.rise: Using CollectorTypeCC GC.
+12-27 03:08:36.035  2671  2671 W om.merqace.rise: Unexpected CPU variant for x86: x86_64.
+12-27 03:08:36.035  2671  2671 W om.merqace.rise: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-27 03:08:36.044  2671  2671 E om.merqace.rise: Not starting debugger since process cannot load the jdwp agent.
+12-27 03:08:36.065   516   546 I ActivityManager: Start proc 2671:com.merqace.rise/u0a192 for broadcast {com.merqace.rise/com.merqace.rise.RescheduleReceiver}
+12-27 03:08:36.483  2671  2671 W ziparchive: Unable to open '/data/app/~~Wy9s6S19-oyli3Sr3KxkFQ==/com.merqace.rise-f6Q5LkEJyO_9jH_a7Olxsw==/base.dm': No such file or directory
+12-27 03:08:36.483  2671  2671 W ziparchive: Unable to open '/data/app/~~Wy9s6S19-oyli3Sr3KxkFQ==/com.merqace.rise-f6Q5LkEJyO_9jH_a7Olxsw==/base.dm': No such file or directory
+12-27 03:08:36.519  2671  2671 D nativeloader: Configuring clns-6 for other apk /data/app/~~Wy9s6S19-oyli3Sr3KxkFQ==/com.merqace.rise-f6Q5LkEJyO_9jH_a7Olxsw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~Wy9s6S19-oyli3Sr3KxkFQ==/com.merqace.rise-f6Q5LkEJyO_9jH_a7Olxsw==/lib/x86_64:/data/app/~~Wy9s6S19-oyli3Sr3KxkFQ==/com.merqace.rise-f6Q5LkEJyO_9jH_a7Olxsw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.merqace.rise
+12-27 03:08:36.535  2671  2671 V GraphicsEnvironment: ANGLE GameManagerService for com.merqace.rise: false
+12-27 03:08:36.535  2671  2671 V GraphicsEnvironment: com.merqace.rise is not listed in per-application setting
+12-27 03:08:37.263  2714  2714 I DialerDialerBootReceiver: com.android.dialer.bootreceiver.DialerBootReceiver.onReceive:29 received ACTION_BOOT_COMPLETED
+12-27 03:08:38.581   897   897 I ImsResolver: Received BOOT_COMPLETED
+12-27 03:08:38.970   897   897 I VvmSimStateTracker: android.intent.action.BOOT_COMPLETED
+12-27 03:08:39.089  2714  2714 I DialerVoicemailPowerCycleReceiver: com.android.voicemail.VoicemailPowerCycleReceiver.onReceive:42 onReceive with intent action: android.intent.action.BOOT_COMPLETED
+12-27 03:08:39.325   899   899 D BootBroadcastReceiver: refresh periodic job from action=android.intent.action.BOOT_COMPLETED
+12-27 03:08:39.479  2899  2899 W ziparchive: Unable to open '/data/app/~~Wy9s6S19-oyli3Sr3KxkFQ==/com.merqace.rise-f6Q5LkEJyO_9jH_a7Olxsw==/base.dm': No such file or directory
+12-27 03:08:39.479  2899  2899 W ziparchive: Unable to open '/data/app/~~Wy9s6S19-oyli3Sr3KxkFQ==/com.merqace.rise-f6Q5LkEJyO_9jH_a7Olxsw==/base.dm': No such file or directory
