@@ -37,6 +37,7 @@ class RingService : Service() {
             RING -> ring(intent.getIntExtra(Scheduler.EXTRA_ID, -1))
             SNOOZE -> snooze()
             STOP -> finish(missed = false)
+            SEEN -> ringing.value?.let { show(it, quiet = true) } ?: stopSelf()
             else -> if (ringing.value == null) stopSelf()
         }
         return START_NOT_STICKY
@@ -44,9 +45,7 @@ class RingService : Service() {
 
     private fun ring(id: Int) {
         val alarm = Store.alarm(id)
-        val notification = notification(this, alarm)
-        if (Build.VERSION.SDK_INT >= 34) startForeground(NOTICE, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED)
-        else startForeground(NOTICE, notification)
+        show(alarm, quiet = MainActivity.visible || RingActivity.visible)
         if (alarm == null) return finish(missed = false)
         flow.value = alarm
         player.play(alarm.sound, rising = true)
@@ -54,6 +53,12 @@ class RingService : Service() {
         handler.removeCallbacks(giveUp)
         handler.postDelayed(giveUp, 10 * 60_000L)
         runCatching { startActivity(Intent(this, RingActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    }
+
+    private fun show(alarm: Alarm?, quiet: Boolean) {
+        val notification = notification(this, alarm, quiet)
+        if (Build.VERSION.SDK_INT >= 34) startForeground(NOTICE, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED)
+        else startForeground(NOTICE, notification)
     }
 
     private fun vibrate() {
@@ -106,6 +111,8 @@ class RingService : Service() {
         const val RING = "com.merqace.rise.action.RING"
         const val SNOOZE = "com.merqace.rise.action.SNOOZE"
         const val STOP = "com.merqace.rise.action.STOP"
+        const val SEEN = "com.merqace.rise.action.SEEN"
+        private const val CALM = "ringing_open"
         private const val LOUD = "ringing"
         private const val QUIET = "missed"
         private const val NOTICE = 1
@@ -126,10 +133,14 @@ class RingService : Service() {
                 setBypassDnd(true)
                 lockscreenVisibility = Notification.VISIBILITY_PUBLIC
             })
+            manager.createNotificationChannel(NotificationChannel(CALM, "Ringing, app open", NotificationManager.IMPORTANCE_LOW).apply {
+                setSound(null, null)
+                lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+            })
             manager.createNotificationChannel(NotificationChannel(QUIET, "Missed alarms", NotificationManager.IMPORTANCE_DEFAULT))
         }
 
-        private fun notification(context: Context, alarm: Alarm?): Notification {
+        private fun notification(context: Context, alarm: Alarm?, quiet: Boolean): Notification {
             channels(context)
             val screen = PendingIntent.getActivity(
                 context, 2, Intent(context, RingActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
@@ -139,7 +150,8 @@ class RingService : Service() {
                 null, title, PendingIntent.getService(context, code, Intent(context, RingService::class.java).setAction(name), PendingIntent.FLAG_IMMUTABLE),
             ).build()
             val now = LocalTime.now()
-            return Notification.Builder(context, LOUD)
+            return Notification.Builder(context, if (quiet) CALM else LOUD)
+                .setColor(0xFF1C1C1E.toInt())
                 .setSmallIcon(R.drawable.ic_ring)
                 .setContentTitle(alarm?.name ?: "Alarm")
                 .setContentText(clock(now.hour, now.minute, Store.state.value.twelve))
@@ -148,7 +160,7 @@ class RingService : Service() {
                 .setOngoing(true)
                 .setShowWhen(false)
                 .setContentIntent(screen)
-                .setFullScreenIntent(screen, true)
+                .apply { if (!quiet) setFullScreenIntent(screen, true) }
                 .apply { if (alarm != null && alarm.snooze > 0) addAction(action(3, SNOOZE, "Snooze ${alarm.snooze} min")) }
                 .addAction(action(4, STOP, "Stop"))
                 .apply { if (Build.VERSION.SDK_INT >= 31) setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE) }

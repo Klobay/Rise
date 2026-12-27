@@ -1,0 +1,25 @@
+name: Publish signed APK
+
+on:
+  push:
+    branches: [signed]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - run: |
+          TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)
+          "$TOOLS/apksigner" verify --verbose --print-certs Rise.apk
+          "$TOOLS/zipalign" -c 4 Rise.apk
+          VERSION=$("$TOOLS/aapt2" dump badging Rise.apk | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1)
+          gh release create "v$VERSION" Rise.apk -R "$GITHUB_REPOSITORY" --target "$(git rev-parse HEAD^)" --title "Rise $VERSION" --notes-file release-notes.md
+          git push origin --delete signed

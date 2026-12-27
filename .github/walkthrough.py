@@ -124,6 +124,10 @@ tap("Sound for new alarms", 1.5)
 adb("input swipe 540 1900 540 900 300"); time.sleep(1)
 tap("Add your own sound", 3)
 shot("picker")
+if not find("My song"):
+    tap("Show roots", 2)
+    tap("Downloads", 3)
+    shot("downloads")
 if find("My song"):
     tap("My song", 3)
     shot("custom")
@@ -173,8 +177,29 @@ for _ in range(60):
     if adb("getprop sys.boot_completed").strip() == "1":
         break
     time.sleep(2)
-time.sleep(12)
-check("alarms survive reboot", PKG in adb(f"dumpsys alarm | grep -i 'alarmclock' -A3; dumpsys alarm | grep {PKG}"))
+found = False
+for _ in range(18):
+    time.sleep(6)
+    found = PKG in adb(f"dumpsys alarm | grep {PKG}.RING")
+    if found:
+        break
+check("alarms survive reboot", found)
+open("shots/reboot.txt", "w").write(adb("date; pidof " + PKG + "; dumpsys alarm | grep -B2 -A6 " + PKG + " | head -40; dumpsys package " + PKG + " | grep -iE 'stopped|receiver|BOOT' | head; logcat -d | grep -i -E 'merqace|boot_completed' | tail -40"))
+
+sh("adb", "root"); time.sleep(4)
+sh("adb", "uninstall", PKG)
+subprocess.run([signer, "sign", "--ks", "t.p12", "--ks-pass", "pass:android", "--out", "old.apk", "app-old.apk"], check=True)
+sh("adb", "install", "-g", "old.apk")
+adb("input keyevent 224"); adb("wm dismiss-keyguard")
+adb(f"am start -W -n {PKG}/.MainActivity"); time.sleep(3)
+tap("Settings", 2)
+tap("Check for updates", 6)
+shot("update-check")
+if find("Update"):
+    tap("Update", 8)
+    shot("update-loaded")
+    tap("Install", 4)
+    shot("update-install")
 
 log = sh("adb", "logcat", "-d", "-s", "AndroidRuntime:E").stdout
 open("shots/log.txt", "w").write(log)

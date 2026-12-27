@@ -4,6 +4,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val appVersion = "1.0.0"
+
 android {
     namespace = "com.merqace.rise"
     compileSdk = 35
@@ -13,7 +15,7 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = 1
-        versionName = "1.0.0"
+        versionName = findProperty("asVersion") as String? ?: appVersion
     }
 
     signingConfigs {

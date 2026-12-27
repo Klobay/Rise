@@ -20,4 +20,20 @@ class RingActivity : ComponentActivity() {
         if (RingService.ringing.value == null) return finishAndRemoveTask()
         setContent { RingScreen(onClose = ::finishAndRemoveTask) }
     }
+
+    override fun onResume() {
+        super.onResume()
+        visible = true
+        if (RingService.ringing.value != null) RingService.send(this, RingService.SEEN)
+    }
+
+    override fun onPause() {
+        visible = false
+        super.onPause()
+    }
+
+    companion object {
+        var visible = false
+            private set
+    }
 }
