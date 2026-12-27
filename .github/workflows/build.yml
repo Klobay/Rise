@@ -1,0 +1,91 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.version.outputs.name }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v5
+      - id: version
+        run: echo "name=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+      - run: |
+          mkdir -p out
+          ./gradlew :app:testReleaseUnitTest :app:assembleRelease --console=plain 2>&1 | tee out/build.txt
+          exit "${PIPESTATUS[0]}"
+      - run: cp app/build/outputs/apk/release/app-release-unsigned.apk out/
+      - uses: actions/upload-artifact@v5
+        with:
+          name: unsigned
+          path: out
+      - if: always()
+        run: |
+          cd out && git init -q -b build-output && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Build of $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" build-output
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      TAG: v${{ needs.build.outputs.version }}
+    steps:
+      - if: env.SIGNING_KEY != ''
+        uses: actions/download-artifact@v5
+        with:
+          name: unsigned
+      - if: env.SIGNING_KEY != ''
+        run: |
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          export PASS="${SIGNING_KEY%%:*}"
+          echo "${SIGNING_KEY#*:}" | base64 -d > "$RUNNER_TEMP/key.p12"
+          SIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | tail -1)
+          "$SIGNER" sign --ks "$RUNNER_TEMP/key.p12" --ks-key-alias rise --ks-pass env:PASS --out Rise.apk app-release-unsigned.apk
+          gh release create "$TAG" Rise.apk -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Rise ${TAG#v}" --generate-notes
+
+  screens:
+    runs-on: ubuntu-latest
+    needs: build
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: unsigned
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          script: python3 .github/walkthrough.py
+      - if: always()
+        run: |
+          mkdir -p shots && cd shots && git init -q -b screens && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screens of $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" screens
