@@ -236,7 +236,7 @@ fun Editor(
             val g = ring.value
             val small = 60 * u * LINE
             val h = lerp(small, frame.digit, s)
-            val lead = if (twelve && hourText(hours.rounded, true)[0] == ' ') 60 * u * CELL else 0f
+            val lead = if (twelve && hourText(hours.rounded, true)[0] == ' ') 30 * u * CELL else 0f
             val x0 = target.left + 24 * u
             val y0 = target.top + 18 * u
             val gap = 60 * u * .267f
@@ -245,9 +245,9 @@ fun Editor(
             val ink = lerp(closedInk, Ink.White, s.coerceIn(0f, 1f)).copy(alpha = if (fromPlus) ((box.value - .3f) / .5f).coerceIn(0f, 1f) else 1f)
             val weight = lerp(lerp(if (lit) 620f else 300f, 620f, s), breath(), g.coerceIn(0f, 1f))
             wheelDigits(painter, hours.value, 24, { hourText(it, twelve) }, lerp(x0 - lead, openX, s), lerp(y0, openY, t), h, weight, ink)
-            wheelDigits(painter, minutes.value, 60, { it.toString().padStart(2, '0') }, lerp(x0 - lead + 120 * u * CELL + gap, openX, s), lerp(y0, openY + frame.digit, t), h, weight, ink)
+            wheelDigits(painter, minutes.value, 60, { it.toString().padStart(2, '0') }, lerp(x0 - 2 * lead + 120 * u * CELL + gap, openX, s), lerp(y0, openY + frame.digit, t), h, weight, ink)
             if (!fromPlus && s < .3f) with(painter) {
-                glyph(":", x0 - lead + 120 * u * CELL + gap / 2, y0 + small / 2 - 3.6f * u, 60 * u, weight, ink.copy(alpha = (1 - s / .25f).coerceIn(0f, 1f) * (1 - tops.value / .4f).coerceIn(0f, 1f)))
+                glyph(":", x0 - 2 * lead + 120 * u * CELL + gap / 2, y0 + small / 2 - 3.6f * u, 60 * u, weight, ink.copy(alpha = (1 - s / .25f).coerceIn(0f, 1f) * (1 - tops.value / .4f).coerceIn(0f, 1f)))
             }
             val a = tools.value * (1 - g).coerceIn(0f, 1f)
             if (a > 0f) {

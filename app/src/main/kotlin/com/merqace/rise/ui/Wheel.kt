@@ -84,8 +84,10 @@ fun androidx.compose.ui.graphics.drawscope.DrawScope.wheelDigits(
         if (y - height / 2 >= top + height) continue
         val t = text((base + i).mod(size))
         with(painter) {
-            if (t[0] != ' ') glyph(t.substring(0, 1), left + cell / 2, y, font, weight, ink)
-            glyph(t.substring(1), left + cell * 1.5f, y, font, weight, ink)
+            if (t[0] == ' ') glyph(t.substring(1), left + cell, y, font, weight, ink) else {
+                glyph(t.substring(0, 1), left + cell / 2, y, font, weight, ink)
+                glyph(t.substring(1), left + cell * 1.5f, y, font, weight, ink)
+            }
         }
     }
     canvas.restore()
